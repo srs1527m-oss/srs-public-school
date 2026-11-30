@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand 3D | Haath se 3D Object</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <video id="video" playsinline muted></video>
+    <canvas id="gl"></canvas>
+    <canvas id="overlay"></canvas>
+
+    <div class="hud">
+      <h1>🧊 Hand 3D</h1>
+      <p id="status">Camera shuru karne ke liye button dabayein</p>
+      <ul class="legend">
+        <li>🖐 <b>Ek haath</b> — object haath ke saath chalega aur ghoomega (haath tilt/ghumayein)</li>
+        <li>↔ <b>Camera ke paas/door</b> — object bada/chhota</li>
+        <li>✊ <b>Mutthi</b> — agla shape (cube, sphere, torus knot...)</li>
+        <li>🤏 <b>Pinch</b> — rang badlega</li>
+        <li>🙌 <b>Do haath</b> — dono ke beech object, doori se size, line se rotation</li>
+      </ul>
+      <div class="buttons">
+        <button id="start">📷 Camera Start</button>
+        <button id="mouse" class="ghost">🖱 Mouse se try karein</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
