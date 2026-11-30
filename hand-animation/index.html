@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Animation | Camera se Haath ka Animation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <video id="video" playsinline muted></video>
+    <canvas id="stage"></canvas>
+
+    <div class="hud">
+      <h1>✋ Hand Animation</h1>
+      <p id="status">Camera shuru karne ke liye button dabayein</p>
+      <ul class="legend">
+        <li>🖐 <b>Khula haath</b> — particles bikhrenge</li>
+        <li>✊ <b>Mutthi</b> — particles haath ki taraf khinchenge</li>
+        <li>🤏 <b>Pinch (anguthha + ungli)</b> — hawa mein drawing</li>
+        <li>☝ <b>Ek ungli</b> — rang badalne ka brush</li>
+        <li>🙌 <b>Do haath</b> — dono ke beech energy line</li>
+      </ul>
+      <div class="buttons">
+        <button id="start">📷 Camera Start</button>
+        <button id="mouse" class="ghost">🖱 Mouse se try karein</button>
+        <button id="clear" class="ghost">🧹 Clear</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
