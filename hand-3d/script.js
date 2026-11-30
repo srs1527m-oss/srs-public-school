@@ -18,6 +18,7 @@ const key = new THREE.PointLight(0xffffff, 60, 30); key.position.set(4, 4, 6); s
 const rim = new THREE.PointLight(0x7a5cff, 40, 30); rim.position.set(-5, -3, 3); scene.add(rim);
 
 const SHAPES = [
+  null,                                            // 0 = SRS logo
   () => new THREE.IcosahedronGeometry(1, 1),
   () => new THREE.BoxGeometry(1.5, 1.5, 1.5),
   () => new THREE.SphereGeometry(1, 24, 16),
@@ -25,14 +26,45 @@ const SHAPES = [
   () => new THREE.OctahedronGeometry(1.2),
   () => new THREE.TorusGeometry(0.9, 0.35, 16, 48),
 ];
-let shapeIndex = 0, hue = 0.55;
+let shapeIndex = 0, hue = 0.55, mouseMode = false;
+
+
+// ---------- SRS Public School logo (3D sikka) ----------
+function logoFaceTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 1024;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 1024, 1024);
+  grad.addColorStop(0, "#f4b41a"); grad.addColorStop(1, "#ffd96a");
+  g.fillStyle = grad; g.fillRect(0, 0, 1024, 1024);
+  g.strokeStyle = "#ffffff"; g.lineWidth = 36;                       // safed kinara
+  g.beginPath(); g.arc(512, 512, 470, 0, 7); g.stroke();
+  g.strokeStyle = "#072a63"; g.lineWidth = 8;
+  g.beginPath(); g.arc(512, 512, 420, 0, 7); g.stroke();
+  g.fillStyle = "#072a63"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = "800 360px system-ui, Segoe UI, Arial, sans-serif"; g.fillText("SRS", 512, 470);
+  g.font = "700 62px system-ui, Segoe UI, Arial, sans-serif"; g.fillText("PUBLIC SCHOOL", 512, 690);
+  g.font = "600 40px system-ui, Segoe UI, Arial, sans-serif"; g.fillText("Quality Education for a Better Future", 512, 770);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const faceTex = logoFaceTexture();
+faceTex.center.set(0.5, 0.5); faceTex.rotation = Math.PI / 2;        // cylinder ke dhakkan ki UV seedhi karne ke liye
+const backTex = faceTex.clone(); backTex.needsUpdate = true;
+backTex.rotation = -Math.PI / 2; backTex.repeat.set(-1, -1);
+const faceMat = new THREE.MeshStandardMaterial({ map: faceTex, metalness: 0.45, roughness: 0.35 });
+const backMat = new THREE.MeshStandardMaterial({ map: backTex, metalness: 0.45, roughness: 0.35 });
+const rimMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.6, roughness: 0.25 });
+const logo = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.28, 96), [rimMat, faceMat, backMat]);
+logo.rotation.x = Math.PI / 2;                                        // chehra camera ki taraf
+const logoHolder = new THREE.Group(); logoHolder.add(logo);
 
 const group = new THREE.Group();
-const solid = new THREE.Mesh(SHAPES[0](), new THREE.MeshStandardMaterial({ color: 0x3aa0ff, metalness: 0.5, roughness: 0.3, flatShading: true }));
-const wire = new THREE.Mesh(SHAPES[0](), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.35 }));
+const solid = new THREE.Mesh(SHAPES[1](), new THREE.MeshStandardMaterial({ color: 0x3aa0ff, metalness: 0.5, roughness: 0.3, flatShading: true }));
+const wire = new THREE.Mesh(SHAPES[1](), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.35 }));
 wire.scale.setScalar(1.04);
-group.add(solid, wire);
+group.add(solid, wire, logoHolder);
 scene.add(group);
+solid.visible = wire.visible = false;
 
 // aas-paas ke taare (particles)
 const starGeo = new THREE.BufferGeometry();
@@ -44,8 +76,12 @@ scene.add(stars);
 
 function setShape(i) {
   shapeIndex = (i + SHAPES.length) % SHAPES.length;
-  solid.geometry.dispose(); wire.geometry.dispose();
-  solid.geometry = SHAPES[shapeIndex](); wire.geometry = SHAPES[shapeIndex]();
+  const isLogo = shapeIndex === 0;
+  logoHolder.visible = isLogo; solid.visible = wire.visible = !isLogo;
+  if (!isLogo) {
+    solid.geometry.dispose(); wire.geometry.dispose();
+    solid.geometry = SHAPES[shapeIndex](); wire.geometry = SHAPES[shapeIndex]();
+  }
   punch = 1;
 }
 let punch = 0; // shape badalne par chhota "pop" effect
@@ -105,7 +141,7 @@ function onResults(res) {
     const pitch = (lm[0].z - lm[9].z) * 12;
     target.quat.setFromEuler(new THREE.Euler(pitch, yaw, roll));
 
-    if (h.gesture === "pinch") { hue = (hue + 0.01) % 1; solid.material.color.setHSL(hue, 0.9, 0.55); }
+    if (h.gesture === "pinch") { hue = (hue + 0.01) % 1; solid.material.color.setHSL(hue, 0.9, 0.55); rimMat.color.setHSL(hue, 0.9, 0.7); }
     if (h.gesture === "fist" && prevGesture !== "fist" && performance.now() - lastShapeChange > 800) {
       lastShapeChange = performance.now(); setShape(shapeIndex + 1);
     }
@@ -141,6 +177,7 @@ function animate() {
   }
   punch *= 0.9;
   solid.scale.setScalar(1 + punch * 0.4);
+  logoHolder.scale.setScalar(1 + punch * 0.25);
   stars.rotation.y = t * 0.02;
   renderer.render(scene, camera);
   drawHands();
@@ -164,7 +201,6 @@ document.getElementById("start").onclick = async () => {
 };
 
 // ---------- Mouse fallback ----------
-let mouseMode = false;
 document.getElementById("mouse").onclick = () => {
   mouseMode = true;
   statusEl.textContent = "Mouse mode: drag = ghumao, scroll = size, click = agla shape";
