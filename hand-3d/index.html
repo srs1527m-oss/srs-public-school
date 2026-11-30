@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SRS Public School | Haath se 3D</title>
+  <meta name="description" content="Webcam hand-tracking se SRS Public School ke 3D sikke ko haath se control karo." />
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Three.js 0.160.0 (version pinned) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- MediaPipe Hands 0.4.1675469240 (version pinned, global `Hands`) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Haath se 3D object control">
+    <video id="video" playsinline muted></video>
+    <canvas id="three" aria-label="3D object"></canvas>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+  </main>
+
+  <section class="hud" aria-label="Controls">
+    <header class="hud-head">
+      <a class="back" href="../" title="School website par wapas">&larr; School Website</a>
+      <h1>SRS Public School <span>Haath se 3D</span></h1>
+    </header>
+
+    <ul class="legend">
+      <li><b>&#9995; Ek haath</b> Object hatheli ke saath chalega. Haath ghumao to object ghoomega. Camera ke paas = bada, door = chhota.</li>
+      <li><b>&#9994; Mutthi</b> Agla shape aayega (logo, icosahedron, cube, sphere, torus knot, octahedron, torus).</li>
+      <li><b>&#129295; Pinch</b> Anguthha aur pehli ungli milao, rang badalta rahega.</li>
+      <li><b>&#128588; Do haath</b> Object dono ke beech rahega. Doori se size, line ke angle se rotation.</li>
+      <li><b>&#128683; Haath nahi</b> Object dheere ghoomta rahega.</li>
+    </ul>
+
+    <div class="actions">
+      <button id="btn-camera" type="button" class="primary">Camera Start</button>
+      <button id="btn-mouse" type="button" aria-pressed="false">Mouse Mode: Off</button>
+    </div>
+
+    <p id="mouse-help" class="mouse-help" hidden>Drag = ghumao &middot; Scroll = size &middot; Click = agla shape</p>
+
+    <dl class="status" aria-live="polite">
+      <div><dt>Shape</dt><dd id="st-shape">SRS Logo Sikka</dd></div>
+      <div><dt>Haath</dt><dd id="st-hands">0</dd></div>
+      <div><dt>Gesture</dt><dd id="st-gesture">-</dd></div>
+    </dl>
+    <p id="message" class="message" role="status"></p>
+  </section>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

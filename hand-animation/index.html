@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SRS Public School | Haath ka 2D Animation</title>
+  <meta name="description" content="Webcam hand-tracking se 2D particle animation: bikherna, kheenchna, hawa mein drawing, rang badalna aur energy line." />
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- MediaPipe Hands 0.4.1675469240 (version pinned, global `Hands`) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Haath se particle animation">
+    <video id="video" playsinline muted></video>
+    <canvas id="fx" aria-label="Particle animation"></canvas>
+  </main>
+
+  <section class="hud" aria-label="Controls">
+    <header class="hud-head">
+      <a class="back" href="../" title="School website par wapas">&larr; School Website</a>
+      <h1>SRS Public School <span>Haath ka 2D Animation</span></h1>
+    </header>
+
+    <ul class="legend">
+      <li><b>&#9995; Khula haath</b> Particles bikhar jayenge.</li>
+      <li><b>&#9994; Mutthi</b> Particles mutthi ki taraf kheench jayenge.</li>
+      <li><b>&#129295; Pinch</b> Anguthha + pehli ungli milao aur hawa mein drawing karo.</li>
+      <li><b>&#9757;&#65039; Ek ungli</b> Sirf pehli ungli kholo, rang badalta rahega.</li>
+      <li><b>&#128588; Do haath</b> Dono ke beech energy line banegi.</li>
+    </ul>
+
+    <div class="actions">
+      <button id="btn-camera" type="button" class="primary">Camera Start</button>
+      <button id="btn-mouse" type="button" aria-pressed="false">Mouse Mode: Off</button>
+      <button id="btn-clear" type="button">Drawing Saaf</button>
+    </div>
+
+    <p id="mouse-help" class="mouse-help" hidden>Move = bikherna &middot; Click + hold = kheenchna &middot; Shift + hold = drawing &middot; Scroll = rang &middot; Right-click = doosra point (energy line)</p>
+
+    <dl class="status" aria-live="polite">
+      <div><dt>Haath</dt><dd id="st-hands">0</dd></div>
+      <div><dt>Gesture</dt><dd id="st-gesture">-</dd></div>
+      <div><dt>Rang</dt><dd><span id="st-swatch" class="swatch"></span></dd></div>
+    </dl>
+    <p id="message" class="message" role="status"></p>
+  </section>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

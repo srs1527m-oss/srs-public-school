@@ -1,0 +1,227 @@
+:root {
+  --blue-dark: #072a63;
+  --gold: #f4b41a;
+  --gold-light: #ffd96a;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #0d3f8f 0%, var(--blue-dark) 70%);
+  color: var(--white);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  cursor: default;
+}
+
+#stage.mouse-mode {
+  cursor: grab;
+}
+
+#stage.mouse-mode.dragging {
+  cursor: grabbing;
+}
+
+#video,
+#three,
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Webcam seedha-ulta (mirror) dikhe, jaise aaina */
+#video {
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#video.on {
+  opacity: 1;
+}
+
+#three {
+  z-index: 1;
+  background: transparent;
+}
+
+#overlay {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hud {
+  position: fixed;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 217, 106, 0.55);
+  border-radius: 14px;
+  background: rgba(7, 42, 99, 0.82);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.hud-head h1 {
+  margin: 4px 0 10px;
+  font-size: 17px;
+  color: var(--gold-light);
+}
+
+.hud-head h1 span {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--white);
+  opacity: 0.85;
+}
+
+.back {
+  color: var(--gold-light);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.legend {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.legend li {
+  padding-left: 8px;
+  border-left: 3px solid var(--gold);
+}
+
+.legend b {
+  display: block;
+  color: var(--gold-light);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+}
+
+button:hover:not(:disabled) {
+  background: rgba(244, 180, 26, 0.18);
+}
+
+button.primary {
+  background: var(--gold);
+  color: var(--blue-dark);
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--gold-light);
+}
+
+button[aria-pressed="true"] {
+  background: var(--gold-light);
+  color: var(--blue-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button:focus-visible,
+.back:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+.mouse-help {
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 217, 106, 0.15);
+  color: var(--gold-light);
+}
+
+.status {
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.status div {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.status dt {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.status dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  margin: 10px 0 0;
+  min-height: 1em;
+  color: var(--gold-light);
+}
+
+.message.error {
+  color: #ffb4a8;
+}
+
+@media (max-width: 600px) {
+  .hud {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .hud {
+    max-height: 48vh;
+  }
+}
